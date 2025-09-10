@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Estacionamento ACME</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Estacionamento ACME</h1>
+    <div class="menu-btn" onclick="toggleMenu()"><div></div><div></div><div></div></div>
+    <div class="dropdown" id="menu">
+      <a href="#" onclick="openModalVeiculo()">Novo Veículo</a>
+      <a href="#" onclick="openModalEditar()">Editar Veículos</a>
+      <a href="#" onclick="openRelatorio()">Relatório de Estadias</a>
+    </div>
+  </header>
+
+  <main class="cards" id="cardsContainer">
+    <!-- Cards serão inseridos aqui dinamicamente -->
+  </main>
+
+  <footer>Estadias de Hoje</footer>
+
+  <div class="fab" onclick="openModalVeiculo()">+</div>
+
+  <!-- Modal: criar veículo -->
+  <div class="modal" id="modalVeiculo">
+    <div class="modal-content">
+      <span class="close" onclick="closeModalVeiculo()">&times;</span>
+      <h2>Cadastro de Veículos</h2>
+      <hr>
+      <form id="formNovoVeiculo">
+        <label>Placa:</label>
+        <input id="v_placa" name="placa" type="text" placeholder="AAA0000" required><br><br>
+        <label>Tipo:</label>
+        <select id="v_tipo" name="tipo" required>
+          <option value="CARRO">CARRO</option>
+          <option value="MOTO">MOTO</option>
+          <option value="VAN">VAN</option>
+          <option value="CAMINHAO">CAMINHAO</option>
+          <option value="ONIBUS">ONIBUS</option>
+        </select><br><br>
+        <label>Proprietário:</label>
+        <input id="v_proprietario" name="proprietario" type="text"><br><br>
+        <label>Modelo:</label>
+        <input id="v_modelo" name="modelo" type="text"><br><br>
+        <label>Marca:</label>
+        <input id="v_marca" name="marca" type="text"><br><br>
+        <label>Cor:</label>
+        <input id="v_cor" name="cor" type="text"><br><br>
+        <label>Ano:</label>
+        <input id="v_ano" name="ano" type="number" min="1900" max="2100"><br><br>
+        <label>Telefone:</label>
+        <input id="v_telefone" name="telefone" type="text"><br><br>
+        <button type="submit">Salvar Veículo</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: editar veículo -->
+  <div class="modal" id="modalEditar">
+    <div class="modal-content">
+      <span class="close" onclick="closeModalEditar()">&times;</span>
+      <h2>Editar Veículo</h2>
+      <hr>
+      <form id="formEditarVeiculo">
+        <label>Placa (não altere):</label>
+        <input id="e_placa" name="placa" type="text" readonly><br><br>
+        <label>Proprietário:</label>
+        <input id="e_proprietario" name="proprietario" type="text"><br><br>
+        <label>Modelo:</label>
+        <input id="e_modelo" name="modelo" type="text"><br><br>
+        <label>Marca:</label>
+        <input id="e_marca" name="marca" type="text"><br><br>
+        <label>Cor:</label>
+        <input id="e_cor" name="cor" type="text"><br><br>
+        <label>Ano:</label>
+        <input id="e_ano" name="ano" type="number"><br><br>
+        <label>Telefone:</label>
+        <input id="e_telefone" name="telefone" type="text"><br><br>
+        <button type="submit">Atualizar Veículo</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: criar estadia rápida -->
+  <div class="modal" id="modalEstadia">
+    <div class="modal-content">
+      <span class="close" onclick="closeModalEstadia()">&times;</span>
+      <h2>Iniciar Estadia (Entrada)</h2>
+      <hr>
+      <form id="formNovaEstadia">
+        <label>Placa:</label>
+        <input id="s_placa" name="placa" type="text" placeholder="AAA0000" required><br><br>
+        <label>Valor Hora:</label>
+        <input id="s_valorHora" name="valorHora" type="number" step="0.01" required><br><br>
+        <button type="submit">Iniciar Estadia</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Relatório atualizado -->
+  <div class="modal" id="modalRelatorio">
+    <div class="modal-content">
+      <span class="close" onclick="closeRelatorio()">&times;</span>
+      <h2>Relatório de Estadias</h2>
+      <hr>
+      <table class="tabela-relatorio">
+        <thead>
+          <tr>
+            <th>Placa</th>
+            <th>Entrada</th>
+            <th>Saída</th>
+            <th>Valor Hora</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="relatorioLista">
+          <!-- Linhas serão inseridas pelo JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
